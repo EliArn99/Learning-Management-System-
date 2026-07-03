@@ -1,5 +1,16 @@
 # Learning Management System: A Comprehensive Django Project 👋
 
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+
+![Django](https://img.shields.io/badge/Django-5.x-success)
+
+![Tests](https://img.shields.io/badge/Tests-77%20Passing-brightgreen)
+
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED)
+
+![License](https://img.shields.io/badge/License-MIT-green)
+
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)

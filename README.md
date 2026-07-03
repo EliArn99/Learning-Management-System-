@@ -15,6 +15,7 @@
 [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+
 Elevating Education: Seamless Course Management for Modern Universities.
 
 LMS is a robust, Django-powered Learning Management System (LMS) designed to streamline the entire academic lifecycle within a university environment. It provides a secure, intuitive platform for students and teachers to manage course enrollment, assignments, grading, and communication, all while featuring an essential administrative verification process for user accounts before full access is granted. 🛡️📚
@@ -40,6 +41,42 @@ LMS is a robust, Django-powered Learning Management System (LMS) designed to str
 ## About the project
 
 LMS was developed to simplify the complex administrative and pedagogical tasks inherent in university education. By offering distinct user roles and a critical pre-approval mechanism, it ensures a controlled and secure learning environment. The platform aims to enhance communication, centralize learning resources, and provide clear tracking of academic progress for all stakeholders. 📈💬
+
+# Screenshots
+
+## Home Page
+
+![Home](docs/images/home.png)
+
+---
+
+## Student Dashboard
+
+![Student Dashboard](docs/images/student_dashboard.png)
+
+---
+
+## Teacher Dashboard
+
+![Teacher Dashboard](docs/images/teacher_dashboard.png)
+
+---
+
+## Course Details
+
+![Course Details](docs/images/course_detail.png)
+
+---
+
+## Quiz
+
+![Quiz](docs/images/quiz.png)
+
+---
+
+## Messaging
+
+![Messaging](docs/images/messaging.png)
 
 ### Built With
 

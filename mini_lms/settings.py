@@ -47,8 +47,9 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+
     "mini_lms",
-    "users",
+    "users.apps.UsersConfig",
     "courses",
     "assignments",
     "messaging",

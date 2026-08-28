@@ -1,292 +1,541 @@
-# Learning Management System: A Comprehensive Django Project 👋
+<div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.13-blue)
+# 🎓 Learning Management System
 
-![Django](https://img.shields.io/badge/Django-5.x-success)
+### Django-based platform for university course management
 
-![Tests](https://img.shields.io/badge/Tests-77%20Passing-brightgreen)
+A role-based web application for managing courses, students, teachers, assignments, quizzes, grading and internal communication.
 
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED)
+**Python · Django · PostgreSQL · Docker · Bootstrap · JavaScript**
 
-![License](https://img.shields.io/badge/License-MIT-green)
-
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-
-Elevating Education: Seamless Course Management for Modern Universities.
-
-LMS is a robust, Django-powered Learning Management System (LMS) designed to streamline the entire academic lifecycle within a university environment. It provides a secure, intuitive platform for students and teachers to manage course enrollment, assignments, grading, and communication, all while featuring an essential administrative verification process for user accounts before full access is granted. 🛡️📚
----
-
-## Table of Contents
-
-* [About the project](#about-the-project)
-* [Features](#features)
-* [Getting Started](#getting-started)
-    * [Prerequisites](#prerequisites)
-    * [Installation](#installation)
-* [Usage](#usage)
-* [Administrative Approval Flow](#administrative-approval-flow)
-* [Roadmap](#roadmap)
-* [Contributing](#contributing)
-* [License](#license)
-* [Contact](#contact)
-* [Acknowledgments](#acknowledgments)
+</div>
 
 ---
 
-## About the project
+## 📌 Overview
 
-LMS was developed to simplify the complex administrative and pedagogical tasks inherent in university education. By offering distinct user roles and a critical pre-approval mechanism, it ensures a controlled and secure learning environment. The platform aims to enhance communication, centralize learning resources, and provide clear tracking of academic progress for all stakeholders. 📈💬
+Learning Management System is a Django web application designed to support academic workflows for students and teachers within a university-style environment.
 
-# Screenshots
+The platform centralizes course enrollment, assignments, submissions, grading, quizzes, dashboards and internal communication while using an administrative approval process to control access for newly registered users.
 
-## Home Page
-
-![Home](docs/images/home.png)
+The project focuses primarily on backend development, relational data modeling, authentication, authorization and business logic using Django and PostgreSQL.
 
 ---
 
-## Student Dashboard
+## 🚀 Main Features
 
-![Student Dashboard](docs/images/student_dashboard.png)
+### 👥 User Roles and Profiles
 
----
+The application supports different user types with dedicated profiles and functionality.
 
-## Teacher Dashboard
+#### Students
 
-![Teacher Dashboard](docs/images/teacher_dashboard.png)
+Student profiles include:
 
----
+* personal profile information;
+* automatically generated faculty number;
+* achievement tracking;
+* enrolled courses;
+* assignments and submissions;
+* quizzes;
+* academic progress information.
 
-## Course Details
+#### Teachers
 
-![Course Details](docs/images/course_detail.png)
+Teacher profiles include:
 
----
-
-## Quiz
-
-![Quiz](docs/images/quiz.png)
-
----
-
-## Messaging
-
-![Messaging](docs/images/messaging.png)
-
-### Built With
-
-* [![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-* [![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
-* [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-* HTML5, CSS3, JavaScript
-* Bootstrap (or other frontend framework if used)
+* education information;
+* years of professional experience;
+* course management;
+* assignment creation and grading;
+* quiz management;
+* access to teaching-related dashboard information.
 
 ---
 
-## Features 🌟
+## ✅ Administrator Approval Workflow
 
-Learning-Management-System provides a rich set of features tailored for university academic management:
+New Student and Teacher accounts require administrator approval before they gain full access to the platform.
 
-* **Custom User Roles & Profiles** 👥:
-    * **Students**: Dedicated profiles including `age`, auto-generated `faculty_number` (e.g., F-00001), and `achievements` tracking.
-    * **Teachers**: Profiles featuring `education` background and `years of experience`.
-    * **Dynamic Profile Management**: Users can view and update their personal profiles✏️.
-* **Administrator Approval System**✅: All new student and teacher registrations are set to `is_approved=False` by default, requiring explicit administrator verification for full platform access. Users see a dedicated "Approval Pending" page until approved.
-* **Content Managment** 📤: (Elaborate: e.g., upload and organize various learning materials like documents, videos, presentations within course modules.)
-* **Course Management** 📚: (Elaborate: e.g., create, enroll, view course details, manage sections.)
-* **Assignment & Grading**📝💯: (Elaborate: e.g., instructors can create and distribute assignments; students can submit work; a system for recording and viewing grades.)
-* **Quiz Integration** 🧠: Students can view and participate in upcoming quizzes assigned to their enrolled courses.
-* **Internal Messaging** 💬: (Elaborate: e.g., secure communication channels between students, teachers, and admins.)
-* **Secure Authentication** 🔒: Robust user login and logout functionalities.
-* **Responsive Design**📱💻: (If applicable) Ensures optimal viewing experience across different devices.
-* **Dashboards** 📊: Teacher Dashboard: Overview of courses, total students, assignment submissions (total, graded, pending), and recent submissions.
-Student Dashboard: Overview of enrolled courses, upcoming assignments and quizzes, and quiz completion progress.
-
----
-
-## Getting Started
-
-To get a local copy of Learning Managment System up and running for development or testing, follow these steps.
-
-### Prerequisites
-
-Ensure you have the following software installed on your system:
-
-* **Python 3.9+** (or your specific Python version)
-* **pip** (Python package installer, usually comes with Python)
-* **PostgreSQL** (or your chosen database system)
-* **Git**
-
-### Installation
-
-1.  **Clone the Repository**
-    ```bash
-    git clone [https://github.com/EliArn99/Learning-Management-System-.git](https://github.com/EliArn99/Learning-Management-System-.git)
-    ```
-2.  **Navigate to the Project Directory**
-    ```bash
-    cd Learning-Management-System-
-    ```
-3.  **Create a Python Virtual Environment (Highly Recommended)**
-    ```bash
-    python -m venv venv
-    ```
-4.  **Activate the Virtual Environment**
-    * **Windows**:
-        ```bash
-        .\venv\Scripts\activate
-        ```
-    * **macOS/Linux**:
-        ```bash
-        source venv/bin/activate
-        ```
-5.  **Install Python Dependencies**
-    ```bash
-    pip install -r requirements.txt
-    ```
-    *Make sure you have a `requirements.txt` file generated via `pip freeze > requirements.txt`.*
-6.  **Configure Database (PostgreSQL Example)**
-    * Create a new PostgreSQL database (e.g., `mini_lms`).
-    * **Create a `.env` file** in the root of your project directory based on a provided `.env.example` (or configure your `settings.py` directly). This file should contain sensitive credentials:
-        ```
-        # .env (Example content)
-        SECRET_KEY='your_super_secret_django_key'
-        DEBUG=True
-
-        # Database Configuration
-        DB_NAME='lms_db'
-        DB_USER='your_db_username'
-        DB_PASSWORD='your_db_password'
-        DB_HOST='localhost'
-        DB_PORT='5432'
-
-        # Email Settings (for internal messaging, etc.)
-        EMAIL_HOST='smtp.yourprovider.com'
-        EMAIL_PORT='587'
-        EMAIL_USE_TLS=True
-        EMAIL_HOST_USER='your_email@example.com'
-        EMAIL_HOST_PASSWORD='your_email_password'
-      
-        ```
-7.**Build and Run Docker Containers 🚀**
-    ```
-    docker-compose up --build -d
-    ```
-    
-8.  **Apply Database Migrations**
-   ```
-docker-compose exec web python manage.py makemigrations
-docker-compose exec web python manage.py migrate
+```text
+User registration
+      ↓
+Student / Teacher profile created
+      ↓
+Account awaiting approval
+      ↓
+Administrator reviews account
+      ↓
+Account approved
+      ↓
+Role-specific dashboard access
 ```
-    This command will:
-     Build the Docker images for your application and database.
-     Start the services defined in docker-compose.yml in detached mode (-d).
 
-It might take a few minutes the first time.
-9.  **Create an Administrator Superuser**
-    ```bash
-    python manage.py createsuperuser
-    ```
-    Follow the prompts to create an admin username and password. This account will be able to approve new users.
-10.  **Run the Development Server**
-    ```bash
-    python manage.py runserver
-    ```
-    The application should now be accessible in your web browser at `http://127.0.0.1:8000/`.
+Until approval, the user is redirected to an approval-pending page instead of accessing the main application functionality.
+
+This provides an additional level of control over who can access the LMS.
 
 ---
 
-## Usage
+## 📚 Course Management
 
-LMS supports distinct workflows for different user roles:
+The course module provides functionality for managing the educational structure of the platform.
 
-* **Registration**: New users (students or teachers) can register via the `/register/student/` or `/register/teacher/` routes. Upon successful registration, they are automatically logged in but redirected to a dedicated "Approval Pending" page (`/approval-pending/`).
-* **Login**: Access the login page at `/login/`. If an account is pending approval, the user will be redirected to the "Approval Pending" page after login.
-* **As an Administrator**:
-    * Log in with your superuser credentials.
-    * Access the Django admin panel (typically at `http://127.0.0.1:8000/admin/`).
-    * From the admin panel, you can manage `CustomUser` accounts, and approve `StudentProfile` and `TeacherProfile` instances by setting their `is_approved` field to `True`.
-    * Manage courses, assignments, and other core LMS entities.
-* **As a Teacher (Approved)**:
-    * Once approved by an administrator, teachers can log in and access their dashboard (e.g., `/dashboards/teacher/`).
-    * Create new courses, upload educational content, design assignments and quizzes, and grade student submissions.
-    * Manage their own `TeacherProfile`.
-* **As a Student (Approved)**:
-    * After approval, students can log in and view their dashboard (e.g., `/dashboards/student/`).
-    * Enroll in available courses, access lecture materials, submit assignments, take quizzes, and track their academic progress.
-    * View upcoming quizzes.
-    * Manage their `StudentProfile`.
-* **Profile Management**: All approved users can view and edit their respective profiles (e.g., `/profile/` and `/profile/edit/`).
+Students can:
+
+* browse available courses;
+* enroll in courses;
+* access course information;
+* access learning-related functionality associated with their courses.
+
+Teachers can manage the courses they are responsible for and connect academic activities such as assignments and quizzes to the relevant courses.
 
 ---
 
-## Administrative Approval Flow
+## 📝 Assignments and Grading
 
-A core feature of Learning Management System is the mandatory administrative approval for all new user accounts.
+The assignment module supports the workflow between teachers and students.
 
-1.  **User Registration**: A new Student or Teacher signs up. Their `CustomUser` account is created, and a corresponding `StudentProfile` or `TeacherProfile` is linked, with `is_approved` set to `False`.
-2.  **Pending Status**: The newly registered user can log in but is immediately redirected to an `approval_pending_view` page, indicating that their account is awaiting administrator review. They cannot access main dashboard functionalities until approved.
-3.  **Administrator Action**: An administrator must log into the Django admin interface, navigate to the `Student Profiles` or `Teacher Profiles` section, find the pending user's profile, and manually set `is_approved` to `True`.
-4.  **Full Access**: Once approved, the next time the user logs in, they will be redirected to their respective dashboard (e.g., `student_dashboard` or `teacher_dashboard`) and gain full access to the platform's features.
+### Teachers can:
 
----
+* create assignments;
+* associate assignments with courses;
+* review student submissions;
+* grade submitted work;
+* monitor pending and completed submissions.
 
-## Roadmap
+### Students can:
 
-This project is under active development. Here are some planned features and improvements:
-
-* [ ] Implement a comprehensive **course catalog** with search and filtering capabilities.
-* [ ] Develop an **in-platform messaging system** for direct communication between students and teachers.
-* [ ] Enhance the **quiz module** with various question types, time limits, and automatic grading.
-* [ ] Introduce **course discussion forums** for collaborative learning.
-* [ ] Create a dedicated **admin dashboard** for easier user approval, statistics, and system management.
-* [ ] Implement **email notifications** for new assignments, grades, and course announcements.
-* [ ] Integrate **analytics and reporting tools** for instructors to track student performance.
-* [ ] Containerize the application using **Docker** for simplified deployment.
-
-See the [open issues](https://github.com/EliArn99/Learning-Management-System-/issues) for a full list of proposed features and known issues.
+* view assigned work;
+* submit assignments;
+* review submission status;
+* view grades and academic feedback when available.
 
 ---
 
-## Contributing
+## 🧠 Quiz Module
 
-We welcome contributions to Learning Management System! If you have suggestions or want to contribute code, please follow these steps:
+The LMS includes a dedicated quiz application.
 
-1.  **Fork** the repository.
-2.  **Create a new branch** for your feature or bug fix (`git checkout -b feature/your-feature-name`).
-3.  **Commit your changes** (`git commit -m 'feat: Add a new amazing feature'`).
-4.  **Push your branch** (`git push origin feature/your-feature-name`).
-5.  **Open a Pull Request** against the `main` branch.
-    * Please ensure your code adheres to a clean, readable style and includes relevant tests if applicable.
+Students can access quizzes associated with their courses and monitor upcoming quiz activity from their dashboard.
 
-For reporting bugs or suggesting enhancements, please open an issue in the [Issues section](https://github.com/EliArn99/Learning-Management-System-/issues).
+The quiz functionality is separated into its own Django application, allowing it to evolve independently from the core course and assignment modules.
 
 ---
 
-## License
+## 💬 Internal Messaging
 
-Distributed under the MIT License. See the `LICENSE` file for more information.
+The platform includes an internal messaging module for communication within the LMS.
 
----
+It is implemented as a dedicated Django application rather than being coupled directly to courses or user profiles.
 
-## Contact
-
-Eli Arnautska- [eli_arnaytska@abv.bg]
-Project Link: [https://github.com/EliArn99/Learning-Management-System-](https://github.com/EliArn99/Learning-Management-System-)
+This separation keeps communication functionality easier to maintain and extend.
 
 ---
 
-## Acknowledgments
+## 📊 Role-Based Dashboards
 
-* [Django Project](https://www.djangoproject.com/)💚
-* [PostgreSQL](https://www.postgresql.org/) 🐘
-* [Shields.io](https://shields.io/) (for badges)🛡️
-* [Font Awesome](https://fontawesome.com/) (for icons)✨
-* [Docker](https://www.docker.com/)🐳
+### Student Dashboard
+
+The student dashboard provides an overview of:
+
+* enrolled courses;
+* upcoming assignments;
+* upcoming quizzes;
+* academic activity;
+* quiz progress.
+
+### Teacher Dashboard
+
+The teacher dashboard provides information related to:
+
+* managed courses;
+* enrolled students;
+* assignment submissions;
+* graded submissions;
+* pending submissions;
+* recent academic activity.
 
 ---
+
+# 🏗 Project Architecture
+
+The project is divided into multiple Django applications based on responsibility.
+
+```text
+Learning-Management-System-/
+│
+├── mini_lms/          # Project configuration
+├── users/             # Authentication, custom users and profiles
+├── courses/           # Course management
+├── assignments/       # Assignments, submissions and grading
+├── quizz/             # Quiz functionality
+├── messaging/         # Internal communication
+├── dashboards/        # Student and teacher dashboards
+│
+├── templates/         # Django templates
+├── static/            # CSS and frontend assets
+│
+├── Dockerfile
+├── docker-compose.yml
+├── docker-compose.prod.yml
+├── entrypoint.sh
+├── requirements.txt
+├── .env.example
+└── manage.py
+```
+
+The project uses a custom Django user model:
+
+```text
+users.CustomUser
+```
+
+and separates domain functionality into dedicated applications instead of placing all business logic in a single Django app.
+
+---
+
+## 🔄 Application Flow
+
+```text
+Browser
+   ↓
+Django URL Routing
+   ↓
+Authentication / User Approval
+   ↓
+Role-specific Views
+   ↓
+Forms and Business Logic
+   ↓
+Django Models
+   ↓
+Django ORM
+   ↓
+PostgreSQL
+   ↓
+Templates / Dashboards
+```
+
+---
+
+# 🛠 Technology Stack
+
+| Technology           | Purpose                                |
+| -------------------- | -------------------------------------- |
+| Python 3.13          | Backend programming language           |
+| Django 5.2           | Web framework                          |
+| PostgreSQL           | Relational database                    |
+| HTML5                | Page structure                         |
+| CSS3                 | Styling                                |
+| Bootstrap 5          | Responsive interface and forms         |
+| JavaScript           | Frontend interactions                  |
+| django-crispy-forms  | Form rendering                         |
+| crispy-bootstrap5    | Bootstrap integration for Django forms |
+| django-widget-tweaks | Form widget customization              |
+| Pillow               | Image handling                         |
+| Gunicorn             | WSGI application server                |
+| WhiteNoise           | Static file serving                    |
+| Docker               | Application containerization           |
+| Docker Compose       | Application and database orchestration |
+| Git / GitHub         | Version control                        |
+
+---
+
+# 🔐 Configuration and Security
+
+Application configuration is loaded from environment variables.
+
+The project supports environment-based configuration for:
+
+* Django secret key;
+* debug mode;
+* allowed hosts;
+* PostgreSQL connection;
+* timezone;
+* email configuration.
+
+Sensitive credentials should never be committed to Git.
+
+The repository includes:
+
+```text
+.env.example
+```
+
+as a template for local configuration.
+
+---
+
+# 🧱 Local Installation
+
+## 1. Clone the repository
+
+```bash
+git clone https://github.com/EliArn99/Learning-Management-System-.git
+cd Learning-Management-System-
+```
+
+---
+
+## 2. Create a virtual environment
+
+### Windows
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+---
+
+## 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 4. Configure environment variables
+
+Copy the example configuration:
+
+### Windows PowerShell
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### Linux / macOS
+
+```bash
+cp .env.example .env
+```
+
+Then configure the required values.
+
+Example:
+
+```env
+SECRET_KEY=your-development-secret-key
+DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
+
+DB_ENGINE=django.db.backends.postgresql
+DB_NAME=mini_lms
+DB_USER=postgres
+DB_PASSWORD=your_password
+DB_HOST=127.0.0.1
+DB_PORT=5432
+
+TIME_ZONE=UTC
+
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
+```
+
+---
+
+## 5. Create the PostgreSQL database
+
+Create a PostgreSQL database matching the values from your `.env` file.
+
+For example:
+
+```text
+Database: mini_lms
+User: postgres
+Port: 5432
+```
+
+---
+
+## 6. Apply migrations
+
+```bash
+python manage.py migrate
+```
+
+---
+
+## 7. Create an administrator
+
+```bash
+python manage.py createsuperuser
+```
+
+The administrator can then use Django Admin to manage users and approve Student and Teacher accounts.
+
+---
+
+## 8. Run the application
+
+```bash
+python manage.py runserver
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/
+```
+
+Django Admin:
+
+```text
+http://127.0.0.1:8000/admin/
+```
+
+---
+
+# 🐳 Running with Docker
+
+The repository contains a Docker configuration for Django and PostgreSQL.
+
+Before starting it, create the development environment file expected by `docker-compose.yml`.
+
+### Windows PowerShell
+
+```powershell
+Copy-Item .env.example .env.dev
+```
+
+### Linux / macOS
+
+```bash
+cp .env.example .env.dev
+```
+
+Update the database configuration for the Docker network:
+
+```env
+SECRET_KEY=your-development-secret-key
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+
+DB_ENGINE=django.db.backends.postgresql
+DB_NAME=mini_lms
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_HOST=db
+DB_PORT=5432
+```
+
+Then start the containers:
+
+```bash
+docker compose up --build
+```
+
+The application container uses PostgreSQL as its database service.
+
+To create an administrator inside Docker:
+
+```bash
+docker compose exec web python manage.py createsuperuser
+```
+
+---
+
+# 🚀 Deployment Structure
+
+The repository also contains a separate production-oriented Docker Compose configuration.
+
+Its architecture is designed around:
+
+```text
+Client
+   ↓
+Nginx
+   ↓
+Gunicorn
+   ↓
+Django
+   ↓
+PostgreSQL
+```
+
+The production configuration separates static/media storage from the application container and uses Gunicorn as the Django WSGI server.
+
+Production deployment requires environment-specific configuration and should not reuse development credentials.
+
+---
+
+# 🧩 Django Applications
+
+| Application   | Responsibility                                                 |
+| ------------- | -------------------------------------------------------------- |
+| `users`       | Custom user model, authentication and Student/Teacher profiles |
+| `courses`     | Course-related functionality                                   |
+| `assignments` | Assignments, submissions and grading                           |
+| `quizz`       | Quiz functionality                                             |
+| `messaging`   | Internal messaging                                             |
+| `dashboards`  | Student and Teacher dashboards                                 |
+| `mini_lms`    | Main Django project configuration                              |
+
+---
+
+# 💡 Key Development Concepts
+
+This project demonstrates practical use of:
+
+* Django project architecture;
+* custom user models;
+* role-based functionality;
+* user approval workflows;
+* relational database design;
+* Django ORM;
+* authentication and authorization;
+* Model/View/Template architecture;
+* modular Django applications;
+* PostgreSQL integration;
+* environment-based configuration;
+* Docker containerization;
+* server-side form handling;
+* academic workflow modeling.
+
+---
+
+# 🗺 Future Improvements
+
+Possible future improvements include:
+
+* richer course search and filtering;
+* additional quiz question types;
+* timed quizzes;
+* automatic quiz grading;
+* course discussion forums;
+* dedicated administrative dashboard;
+* email notifications;
+* expanded academic analytics;
+* richer reporting for teachers;
+* additional automated test coverage;
+* improved production deployment automation.
+
+---
+
+# 👩‍💻 Author
+
+**Elka Arnautska**
+
+Python / Django Developer
+
+GitHub: [github.com/EliArn99](https://github.com/EliArn99)
+
+---
+
+# 📄 License
+
+This project is distributed under the MIT License.
+
+See the [`LICENSE`](LICENSE) file for details.

@@ -1,29 +1,338 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    /* Main Color Scheme (consistent with other pages) */
+    :root {
+        --primary-color: #4f46e5; /* Indigo */
+        --primary-dark: #4338ca;
+        --primary-light-bg: #e0e7ff; /* Very light indigo for subtle backgrounds */
+        --secondary-color: #f59e0b; /* Amber for highlights */
+        --accent-color: #ec4899; /* Pink for strong accents */
+        --success-color: #10b981;
+        --error-color: #ef4444; /* Standard red for errors */
+        --light-bg: #f8fafc; /* Very light background */
+        --dark-text: #1e293b; /* Dark text for headings */
+        --body-text: #334155; /* General body text */
+        --light-text: #64748b; /* Lighter text for descriptions/helpers */
+        --border-color: #e2e8f0; /* Subtle borders */
+        --input-bg: #ffffff; /* White input background */
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 6px 15px rgba(0, 0, 0, 0.1); /* Softer shadow */
+        --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.12); /* More prominent but still soft */
+        --radius-sm: 0.375rem;
+        --radius-md: 0.625rem; /* Slightly larger for input/button */
+        --radius-lg: 1rem; /* More rounded card */
+        --transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); /* Smoother transition */
+        --font-family: 'Inter', sans-serif; /* Modern, clean font */
+    }
+
+    /* Import Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    /* Base Styles (consistent with dashboard and other forms) */
+    body {
+        font-family: var(--font-family);
+        line-height: 1.6;
+        color: var(--body-text);
+        background-color: var(--light-bg);
+        min-height: 100vh;
+    }
+
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background-color: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        flex-wrap: wrap; /* Allow wrapping on small screens */
+        gap: 15px; /* Space between header elements */
+    }
+
+    .dashboard-title-group {
+        flex-grow: 1;
+    }
+
+    .dashboard-title {
+        color: var(--dark-text);
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .dashboard-title i {
+        color: var(--primary-color);
+    }
+
+    .dashboard-subtitle {
+        color: var(--light-text);
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    /* Card Styles (consistent) */
+    .dashboard-card {
+        background-color: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        margin-bottom: 30px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    /* Message List Specific Styles */
+    .message-list-sent {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .message-item-sent {
+        padding: 18px 25px; /* More padding */
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        flex-wrap: wrap; /* Allow content to wrap */
+        align-items: center;
+        gap: 15px; /* Space between elements in the item */
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .message-item-sent:last-child {
+        border-bottom: none;
+    }
+
+    .message-item-sent:hover {
+        background-color: var(--primary-light-bg); /* Light background on hover */
+        transform: translateX(5px); /* Subtle slide effect */
+    }
+
+    .message-icon-wrapper {
+        font-size: 1.8rem; /* Larger icon */
+        color: var(--primary-color);
+        flex-shrink: 0; /* Prevent icon from shrinking */
+    }
+
+    .message-details {
+        flex-grow: 1; /* Allows details to take available space */
+    }
+
+    .message-details strong {
+        color: var(--dark-text);
+        font-weight: 600;
+    }
+
+    .message-details span.role {
+        font-size: 0.85rem;
+        color: var(--light-text);
+        margin-left: 5px;
+    }
+
+    .message-details .subject-line {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--body-text);
+        margin-top: 5px;
+        margin-bottom: 5px;
+        display: block; /* Ensure it's on its own line */
+    }
+
+    .message-details .timestamp {
+        font-size: 0.85rem;
+        color: var(--light-text);
+        display: block; /* Ensure it's on its own line */
+    }
+
+    .message-preview {
+        font-size: 0.95rem;
+        color: var(--body-text);
+        line-height: 1.5;
+        margin-top: 10px; /* Space from details above */
+        flex-basis: 100%; /* Take full width below details */
+    }
+
+    /* Button Styles (consistent) */
+    .action-btn {
+        padding: 10px 20px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: var(--shadow-sm);
+        flex-shrink: 0; /* Prevent button from shrinking */
+    }
+
+    .action-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-btn.secondary {
+        background-color: var(--light-text);
+        color: white;
+    }
+
+    .action-btn.secondary:hover {
+        background-color: var(--body-text);
+    }
+
+    .action-btn.small {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    /* Empty State Styles (consistent) */
+    .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: var(--input-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        margin-top: 20px;
+        color: var(--light-text);
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: var(--border-color);
+    }
+
+    .empty-state p {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+        .dashboard-title {
+            font-size: 1.8rem;
+        }
+        .message-item-sent {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 15px;
+        }
+        .message-icon-wrapper {
+            margin-bottom: 5px;
+        }
+        .message-preview {
+            margin-top: 5px;
+        }
+        .action-btn {
+            width: 100%; /* Full width button on small screens */
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .dashboard-container {
+            padding: 10px;
+        }
+        .dashboard-header {
+            padding: 15px;
+        }
+        .dashboard-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<div class="container mt-4">
-    <h1>📤 Изпратени съобщения</h1>
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="dashboard-title-group">
+            <h1 class="dashboard-title"><i class="fas fa-paper-plane"></i> Изпратени съобщения</h1>
+            <p class="dashboard-subtitle">Прегледайте всички съобщения, които сте изпратили.</p>
+        </div>
+        <a href="{% url 'messaging:send_message' %}" class="action-btn">
+            <i class="fas fa-plus me-2"></i> Ново съобщение
+        </a>
+    </div>
 
-    {% if sent_messages %}
-        <ul class="list-group">
-            {% for msg in sent_messages %}
-                <li class="list-group-item">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <strong>До:</strong> {{ msg.receiver.username }}<br>
-                            <strong>Тема:</strong> {{ msg.subject|default:"(Без тема)" }}<br>
-                            <small class="text-muted">{{ msg.timestamp|date:"Y-m-d H:i" }}</small>
-                        </div>
-                        <div>
-                            <span class="badge bg-light text-dark">📩</span>
-                        </div>
-                    </div>
-                    <p class="mt-2 mb-0">{{ msg.content|truncatewords:20 }}</p>
-                </li>
+    {# Display Django messages (e.g., success, error, warning) #}
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
             {% endfor %}
         </ul>
-    {% else %}
-        <p class="text-muted">Нямате изпратени съобщения.</p>
     {% endif %}
+
+    <div class="dashboard-card"> {# Wrap the list in a dashboard card #}
+        {% if sent_messages %}
+            <ul class="message-list-sent">
+                {% for msg in sent_messages %}
+                    <li class="message-item-sent">
+                        <div class="message-icon-wrapper">
+                            {# Икона според ролята на получателя #}
+                            {% if msg.receiver.is_teacher %}
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            {% elif msg.receiver.is_student %}
+                                <i class="fas fa-user-graduate"></i>
+                            {% else %}
+                                <i class="fas fa-user"></i> {# Default icon #}
+                            {% endif %}
+                        </div>
+                        <div class="message-details">
+                            <p class="mb-0">
+                                <strong>До:</strong> {{ msg.receiver.username }}
+                                {% if msg.receiver.is_teacher %}
+                                    <span class="role">(Преподавател)</span>
+                                {% elif msg.receiver.is_student %}
+                                    <span class="role">(Студент)</span>
+                                {% endif %}
+                            </p>
+                            <span class="subject-line">{{ msg.subject|default:"(Без тема)" }}</span>
+                            <span class="timestamp"><i class="far fa-clock me-1"></i> {{ msg.timestamp|date:"d M Y, H:i" }}</span>
+                        </div>
+                        <p class="message-preview">{{ msg.content|truncatewords:20 }}</p>
+                        <a href="{% url 'messaging:message_detail' msg.pk %}" class="action-btn small">
+                            <i class="fas fa-eye me-2"></i> Виж
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i> {# Changed icon to inbox for empty state #}
+                <p class="text-muted">Нямате изпратени съобщения.</p>
+                <a href="{% url 'messaging:send_message' %}" class="action-btn">
+                    <i class="fas fa-plus me-2"></i> Изпрати първо съобщение
+                </a>
+            </div>
+        {% endif %}
+    </div>
 </div>
 {% endblock %}

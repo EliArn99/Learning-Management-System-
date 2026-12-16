@@ -9,7 +9,12 @@ User = get_user_model()
 
 
 class MessageForm(forms.ModelForm):
-
+    """
+    Production-safe:
+    - Receiver queryset is restricted based on current user role/approval
+    - Prevent sending to self
+    - Validate content
+    """
 
     class Meta:
         model = Message

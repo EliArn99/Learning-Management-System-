@@ -24,7 +24,7 @@ class StudentProfile(models.Model):
             raise ValidationError("Student age must be at least 18.")
 
     def save(self, *args, **kwargs):
-        self.full_clean()  # Ensure clean() is called on save
+        self.full_clean()
         if not self.faculty_number:
             self.faculty_number = f'F-{self.user.id:05}'
         super().save(*args, **kwargs)
@@ -37,7 +37,7 @@ class TeacherProfile(models.Model):
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
     age = models.PositiveIntegerField(null=True, blank=True)
     education = models.CharField(max_length=255, blank=True)
-    experience_years = models.PositiveIntegerField(null=True, blank=True)  # ⬅️ добавено
+    experience_years = models.PositiveIntegerField(null=True, blank=True)
     is_approved = models.BooleanField(default=False)
     profile_picture = models.ImageField(upload_to='profile_pics/', blank=True, null=True)
 

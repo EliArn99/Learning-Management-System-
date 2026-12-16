@@ -3,13 +3,13 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/custom.css' %}">
-<style>
-  :root {
-    --primary-gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
-    --secondary-gradient: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
-    --success-gradient: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-  }
-</style>
+{#<style>#}
+{#  :root {#}
+{#    --primary-gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);#}
+{#    --secondary-gradient: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);#}
+{#    --success-gradient: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);#}
+{#  }#}
+{#</style>#}
 {% endblock %}
 
 {% block content %}
@@ -178,338 +178,338 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<style>
-/* Base Styles */
-.course-creation-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #2c3e50;
-}
-
-.creation-hero {
-  background: var(--primary-gradient);
-  color: white;
-  padding: 2rem 0;
-  border-radius: 0 0 16px 16px;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 20px rgba(67, 97, 238, 0.3);
-}
-
-.hero-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.hero-text h1 {
-  font-size: 2.2rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.hero-text .subtitle {
-  font-size: 1.1rem;
-  opacity: 0.9;
-  margin: 0;
-}
-
-.progress-steps {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding-bottom: 0.5rem;
-  overflow-x: auto;
-}
-
-.step {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  opacity: 0.6;
-  transition: all 0.3s ease;
-}
-
-.step.active {
-  opacity: 1;
-}
-
-.step-number {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-}
-
-.step.active .step-number {
-  background: white;
-  color: #3a0ca3;
-}
-
-.step-label {
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.creation-form-container {
-  padding: 0 2rem 2rem;
-}
-
-.course-creation-form {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
-}
-
-.form-section {
-  padding: 2rem;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.form-section:last-child {
-  border-bottom: none;
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.section-header h2 {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin: 0;
-  color: #2c3e50;
-}
-
-.section-header i {
-  font-size: 1.5rem;
-  color: #4361ee;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: #2c3e50;
-}
-
-.required {
-  color: #e74c3c;
-  margin-left: 0.2rem;
-}
-
-.form-control {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  background-color: #f9f9f9;
-}
-
-.form-control:focus {
-  border-color: #4361ee;
-  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
-  outline: none;
-  background-color: white;
-}
-
-.rich-text-group .form-control {
-  min-height: 200px;
-}
-
-.help-text {
-  font-size: 0.85rem;
-  color: #7f8c8d;
-  margin-top: 0.5rem;
-}
-
-.error-message {
-  color: #e74c3c;
-  font-size: 0.85rem;
-  margin-top: 0.25rem;
-}
-
-/* File Upload Styles */
-.file-upload-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.file-upload-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  border: 2px dashed #ddd;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  background: #f9f9f9;
-}
-
-.file-upload-label:hover {
-  border-color: #4361ee;
-  background: rgba(67, 97, 238, 0.05);
-}
-
-.file-upload-label i {
-  font-size: 2rem;
-  color: #4361ee;
-  margin-bottom: 0.5rem;
-}
-
-.file-upload-text {
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-.file-upload-label input[type="file"] {
-  display: none;
-}
-
-.file-name {
-  font-size: 0.9rem;
-  color: #7f8c8d;
-}
-
-.thumbnail-preview {
-  margin-top: 1rem;
-}
-
-.thumbnail-preview img {
-  max-width: 200px;
-  max-height: 150px;
-  border-radius: 8px;
-  border: 1px solid #eee;
-}
-
-/* Form Actions */
-.form-actions {
-  display: flex;
-  gap: 1rem;
-  padding: 1.5rem 2rem;
-  background: #f9f9f9;
-  border-top: 1px solid #eee;
-}
-
-.submit-btn {
-  background: var(--primary-gradient);
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.3s ease;
-}
-
-.submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
-}
-
-.cancel-btn {
-  background: white;
-  color: #2c3e50;
-  border: 1px solid #ddd;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.3s ease;
-}
-
-.cancel-btn:hover {
-  background: #f5f5f5;
-  transform: translateY(-2px);
-}
-
-/* Responsive Adjustments */
-@media (max-width: 992px) {
-  .hero-content, .creation-form-container {
-    padding: 0 1.5rem;
-  }
-
-  .form-section {
-    padding: 1.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-text h1 {
-    font-size: 1.8rem;
-  }
-
-  .progress-steps {
-    gap: 1rem;
-  }
-
-  .step-label {
-    display: none;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-actions {
-    flex-direction: column;
-  }
-
-  .submit-btn, .cancel-btn {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 576px) {
-  .hero-content, .creation-form-container {
-    padding: 0 1rem;
-  }
-
-  .form-section {
-    padding: 1rem;
-  }
-
-  .hero-text h1 {
-    font-size: 1.5rem;
-  }
-
-  .section-header h2 {
-    font-size: 1.2rem;
-  }
-}
-</style>
+{#<style>#}
+{#/* Base Styles */#}
+{#.course-creation-container {#}
+{#  max-width: 1200px;#}
+{#  margin: 0 auto;#}
+{#  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;#}
+{#  color: #2c3e50;#}
+{#}#}
+{##}
+{#.creation-hero {#}
+{#  background: var(--primary-gradient);#}
+{#  color: white;#}
+{#  padding: 2rem 0;#}
+{#  border-radius: 0 0 16px 16px;#}
+{#  margin-bottom: 2rem;#}
+{#  box-shadow: 0 4px 20px rgba(67, 97, 238, 0.3);#}
+{#}#}
+{##}
+{#.hero-content {#}
+{#  max-width: 1200px;#}
+{#  margin: 0 auto;#}
+{#  padding: 0 2rem;#}
+{#}#}
+{##}
+{#.hero-text h1 {#}
+{#  font-size: 2.2rem;#}
+{#  font-weight: 700;#}
+{#  margin-bottom: 0.5rem;#}
+{#  display: flex;#}
+{#  align-items: center;#}
+{#  gap: 0.75rem;#}
+{#}#}
+{##}
+{#.hero-text .subtitle {#}
+{#  font-size: 1.1rem;#}
+{#  opacity: 0.9;#}
+{#  margin: 0;#}
+{#}#}
+{##}
+{#.progress-steps {#}
+{#  display: flex;#}
+{#  gap: 1.5rem;#}
+{#  margin-top: 2rem;#}
+{#  padding-bottom: 0.5rem;#}
+{#  overflow-x: auto;#}
+{#}#}
+{##}
+{#.step {#}
+{#  display: flex;#}
+{#  align-items: center;#}
+{#  gap: 0.75rem;#}
+{#  opacity: 0.6;#}
+{#  transition: all 0.3s ease;#}
+{#}#}
+{##}
+{#.step.active {#}
+{#  opacity: 1;#}
+{#}#}
+{##}
+{#.step-number {#}
+{#  width: 32px;#}
+{#  height: 32px;#}
+{#  border-radius: 50%;#}
+{#  background: rgba(255, 255, 255, 0.2);#}
+{#  display: flex;#}
+{#  align-items: center;#}
+{#  justify-content: center;#}
+{#  font-weight: 600;#}
+{#}#}
+{##}
+{#.step.active .step-number {#}
+{#  background: white;#}
+{#  color: #3a0ca3;#}
+{#}#}
+{##}
+{#.step-label {#}
+{#  font-weight: 500;#}
+{#  white-space: nowrap;#}
+{#}#}
+{##}
+{#.creation-form-container {#}
+{#  padding: 0 2rem 2rem;#}
+{#}#}
+{##}
+{#.course-creation-form {#}
+{#  background: white;#}
+{#  border-radius: 12px;#}
+{#  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);#}
+{#  overflow: hidden;#}
+{#}#}
+{##}
+{#.form-section {#}
+{#  padding: 2rem;#}
+{#  border-bottom: 1px solid #f0f0f0;#}
+{#}#}
+{##}
+{#.form-section:last-child {#}
+{#  border-bottom: none;#}
+{#}#}
+{##}
+{#.section-header {#}
+{#  display: flex;#}
+{#  align-items: center;#}
+{#  gap: 1rem;#}
+{#  margin-bottom: 1.5rem;#}
+{#}#}
+{##}
+{#.section-header h2 {#}
+{#  font-size: 1.4rem;#}
+{#  font-weight: 600;#}
+{#  margin: 0;#}
+{#  color: #2c3e50;#}
+{#}#}
+{##}
+{#.section-header i {#}
+{#  font-size: 1.5rem;#}
+{#  color: #4361ee;#}
+{#}#}
+{##}
+{#.form-grid {#}
+{#  display: grid;#}
+{#  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));#}
+{#  gap: 1.5rem;#}
+{#}#}
+{##}
+{#.form-group {#}
+{#  margin-bottom: 1.5rem;#}
+{#}#}
+{##}
+{#.form-label {#}
+{#  display: block;#}
+{#  margin-bottom: 0.5rem;#}
+{#  font-weight: 500;#}
+{#  color: #2c3e50;#}
+{#}#}
+{##}
+{#.required {#}
+{#  color: #e74c3c;#}
+{#  margin-left: 0.2rem;#}
+{#}#}
+{##}
+{#.form-control {#}
+{#  width: 100%;#}
+{#  padding: 0.75rem 1rem;#}
+{#  border: 1px solid #ddd;#}
+{#  border-radius: 8px;#}
+{#  font-size: 1rem;#}
+{#  transition: all 0.3s ease;#}
+{#  background-color: #f9f9f9;#}
+{#}#}
+{##}
+{#.form-control:focus {#}
+{#  border-color: #4361ee;#}
+{#  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);#}
+{#  outline: none;#}
+{#  background-color: white;#}
+{#}#}
+{##}
+{#.rich-text-group .form-control {#}
+{#  min-height: 200px;#}
+{#}#}
+{##}
+{#.help-text {#}
+{#  font-size: 0.85rem;#}
+{#  color: #7f8c8d;#}
+{#  margin-top: 0.5rem;#}
+{#}#}
+{##}
+{#.error-message {#}
+{#  color: #e74c3c;#}
+{#  font-size: 0.85rem;#}
+{#  margin-top: 0.25rem;#}
+{#}#}
+{##}
+{#/* File Upload Styles */#}
+{#.file-upload-wrapper {#}
+{#  display: flex;#}
+{#  flex-direction: column;#}
+{#  gap: 1rem;#}
+{#}#}
+{##}
+{#.file-upload-label {#}
+{#  display: flex;#}
+{#  flex-direction: column;#}
+{#  align-items: center;#}
+{#  justify-content: center;#}
+{#  padding: 1.5rem;#}
+{#  border: 2px dashed #ddd;#}
+{#  border-radius: 8px;#}
+{#  cursor: pointer;#}
+{#  transition: all 0.3s ease;#}
+{#  background: #f9f9f9;#}
+{#}#}
+{##}
+{#.file-upload-label:hover {#}
+{#  border-color: #4361ee;#}
+{#  background: rgba(67, 97, 238, 0.05);#}
+{#}#}
+{##}
+{#.file-upload-label i {#}
+{#  font-size: 2rem;#}
+{#  color: #4361ee;#}
+{#  margin-bottom: 0.5rem;#}
+{#}#}
+{##}
+{#.file-upload-text {#}
+{#  font-weight: 500;#}
+{#  margin-bottom: 0.5rem;#}
+{#}#}
+{##}
+{#.file-upload-label input[type="file"] {#}
+{#  display: none;#}
+{#}#}
+{##}
+{#.file-name {#}
+{#  font-size: 0.9rem;#}
+{#  color: #7f8c8d;#}
+{#}#}
+{##}
+{#.thumbnail-preview {#}
+{#  margin-top: 1rem;#}
+{#}#}
+{##}
+{#.thumbnail-preview img {#}
+{#  max-width: 200px;#}
+{#  max-height: 150px;#}
+{#  border-radius: 8px;#}
+{#  border: 1px solid #eee;#}
+{#}#}
+{##}
+{#/* Form Actions */#}
+{#.form-actions {#}
+{#  display: flex;#}
+{#  gap: 1rem;#}
+{#  padding: 1.5rem 2rem;#}
+{#  background: #f9f9f9;#}
+{#  border-top: 1px solid #eee;#}
+{#}#}
+{##}
+{#.submit-btn {#}
+{#  background: var(--primary-gradient);#}
+{#  color: white;#}
+{#  border: none;#}
+{#  padding: 0.75rem 1.5rem;#}
+{#  border-radius: 8px;#}
+{#  font-weight: 500;#}
+{#  cursor: pointer;#}
+{#  display: flex;#}
+{#  align-items: center;#}
+{#  gap: 0.5rem;#}
+{#  transition: all 0.3s ease;#}
+{#}#}
+{##}
+{#.submit-btn:hover {#}
+{#  transform: translateY(-2px);#}
+{#  box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);#}
+{#}#}
+{##}
+{#.cancel-btn {#}
+{#  background: white;#}
+{#  color: #2c3e50;#}
+{#  border: 1px solid #ddd;#}
+{#  padding: 0.75rem 1.5rem;#}
+{#  border-radius: 8px;#}
+{#  font-weight: 500;#}
+{#  cursor: pointer;#}
+{#  text-decoration: none;#}
+{#  display: flex;#}
+{#  align-items: center;#}
+{#  gap: 0.5rem;#}
+{#  transition: all 0.3s ease;#}
+{#}#}
+{##}
+{#.cancel-btn:hover {#}
+{#  background: #f5f5f5;#}
+{#  transform: translateY(-2px);#}
+{#}#}
+{##}
+{#/* Responsive Adjustments */#}
+{#@media (max-width: 992px) {#}
+{#  .hero-content, .creation-form-container {#}
+{#    padding: 0 1.5rem;#}
+{#  }#}
+{##}
+{#  .form-section {#}
+{#    padding: 1.5rem;#}
+{#  }#}
+{#}#}
+{##}
+{#@media (max-width: 768px) {#}
+{#  .hero-text h1 {#}
+{#    font-size: 1.8rem;#}
+{#  }#}
+{##}
+{#  .progress-steps {#}
+{#    gap: 1rem;#}
+{#  }#}
+{##}
+{#  .step-label {#}
+{#    display: none;#}
+{#  }#}
+{##}
+{#  .form-grid {#}
+{#    grid-template-columns: 1fr;#}
+{#  }#}
+{##}
+{#  .form-actions {#}
+{#    flex-direction: column;#}
+{#  }#}
+{##}
+{#  .submit-btn, .cancel-btn {#}
+{#    width: 100%;#}
+{#    justify-content: center;#}
+{#  }#}
+{#}#}
+{##}
+{#@media (max-width: 576px) {#}
+{#  .hero-content, .creation-form-container {#}
+{#    padding: 0 1rem;#}
+{#  }#}
+{##}
+{#  .form-section {#}
+{#    padding: 1rem;#}
+{#  }#}
+{##}
+{#  .hero-text h1 {#}
+{#    font-size: 1.5rem;#}
+{#  }#}
+{##}
+{#  .section-header h2 {#}
+{#    font-size: 1.2rem;#}
+{#  }#}
+{#}#}
+{#</style>#}
 {% endblock %}

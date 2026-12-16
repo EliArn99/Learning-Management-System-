@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Плащане за {{ course.name }}</title>
+</head>
+<body>
+<div class="page-container">
+    <div class="checkout-card">
+        <div class="card-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+
+        <h1>Плащане за "{{ course.name }}"</h1>
+        <h2>Сума: {{ amount_to_pay|floatformat:2 }} {{ course.currency|default:"USD" }}</h2>
+        <p class="info-text">
+            Моля, завършете плащането си чрез бутона на PayPal по-долу. Вашият запис (ID: {{ enrollment.id }}) ще бъде
+            активиран автоматично.
+        </p>
+
+        <div id="paypal-button-container"></div>
+        <div id="messageBox" class="message-box"></div>
+
+        <a href="{% url 'courses:course_detail' slug=course.slug %}" class="back-button"> <i
+                class="fas fa-arrow-left"></i> Назад към курса
+        </a>
+    </div>
+</div>
+
+<script
+        src="https://www.paypal.com/sdk/js?client-id=ВАШИЯТ_КЛИЕНТСКИ_ID&buyer-country=US&currency={{ course.currency|default:"USD" }}"
+        data-sdk-integration-source="developer-studio"
+></script>
+
+<script>
+    // 1. Взимане на динамичните данни от Django Context
+    // ТЕЗИ ПРОМЕНЛИВИ ТРЯБВА ДА СЕ ИЗПРАТЯТ ОТ DJANGO VIEW (checkout_with_id)
+    const coursePrice = parseFloat("{{ amount_to_pay|floatformat:2 }}");
+    const enrollmentId = "{{ enrollment.id }}";
+    // Уверете се, че имате URL с име 'courses:payment_success_webhook'
+    const successWebhookUrl = "{% url 'courses:payment_success_webhook' enrollment_id=enrollment.id %}";
+
+    const messageBox = document.getElementById('messageBox');
+
+    function showMessage(message, type = 'info') { /* ... (запазете тази функция) ... */ }
+
+    paypal.Buttons({
+        // ... (запазете стила и createOrder) ...
+        createOrder: function (data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: {
+                        value: coursePrice.toString(), // Използваме динамичната цена
+                        currency_code: 'USD' // или {{ course.currency|default:"USD" }}
+                    },
+                    custom_id: enrollmentId // Подаваме ID на записа
+                }]
+            });
+        },
+
+        onApprove: function (data, actions) {
+            return actions.order.capture().then(function (details) {
+                // *** 1. ИЗПРАЩАНЕ НА ДАННИ КЪМ DJANGO BACKEND ***
+                return fetch(successWebhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}' // CSRF токен е задължителен
+                    },
+                    body: JSON.stringify({
+                        'transaction_id': details.id, // ID на транзакцията от PayPal
+                        'status': details.status
+                    })
+                })
+                .then(response => response.json())
+                .then(djangoData => {
+                    // *** 2. ОБРАБОТКА НА ОТГОВОРА ОТ DJANGO ***
+                    if (djangoData.status === 'success') {
+                        showMessage('Плащането е успешно! Достъпът е активиран.', 'success');
+                        setTimeout(() => {
+                            window.location.href = djangoData.redirect_url; // Пренасочване към курса
+                        }, 1500);
+                    } else {
+                        // Ако Django не е успял да актуализира записа
+                        showMessage('Плащането е успешно, но DB ъпдейтът се провали. ' + djangoData.message, 'error');
+                    }
+                })
+                .catch(error => {
+                    showMessage('Възникна грешка при комуникацията със сървъра.', 'error');
+                });
+            }).catch(error => {
+                showMessage('Грешка при финализиране на транзакцията: ' + error.message, 'error');
+            });
+        },
+        // ... (запазете onCancel и onError) ...
+    }).render('#paypal-button-container');
+</script>
+
+</body>
+</html>

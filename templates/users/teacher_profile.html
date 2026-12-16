@@ -1,289 +1,107 @@
-{# TODO: Нямя прявилна връзка между ученическия и учителския профил. Свържи ги правилно  #}
-
-{% extends 'base.html' %}
-
+{{% extends 'base.html' %}
+{% load static %}
 {% block content %}
+
+<!-- Optional: Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
-    /* Color Scheme */
-    :root {
-        --primary-light: #FFECD1;
-        --primary-dark: #3E000C;
-        --primary-light-transparent: rgba(255, 236, 209, 0.7);
-        --primary-dark-transparent: rgba(62, 0, 12, 0.1);
+    .profile-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        align-items: flex-start;
     }
 
-    /* Base Styles */
-    body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background-color: #f9f9f9;
-        color: #333;
-        line-height: 1.6;
-    }
-
-    .teacher-profile-container {
-        max-width: 1000px;
-        margin: 30px auto;
-        padding: 20px;
-    }
-
-    /* Profile Card */
-    .teacher-profile-card {
-        background-color: white;
-        border-radius: 12px;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    .profile-avatar {
+        flex: 0 0 160px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background-color: #ecf0f1;
         overflow: hidden;
-    }
-
-    /* Header Section */
-    .teacher-profile-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 25px 30px;
-        background-color: var(--primary-dark);
-        color: white;
-    }
-
-    .teacher-title-wrapper {
         display: flex;
         align-items: center;
+        justify-content: center;
     }
 
-    .teacher-icon {
-        font-size: 2rem;
-        margin-right: 15px;
-        color: var(--primary-light);
-    }
-
-    .teacher-profile-title {
-        margin: 0;
-        font-size: 1.8rem;
-        font-weight: 600;
-    }
-
-    .teacher-status-badge {
-        background-color: rgba(255, 255, 255, 0.2);
-        padding: 8px 15px;
-        border-radius: 20px;
-        font-size: 0.9rem;
-        display: flex;
-        align-items: center;
-    }
-
-    .teacher-status-badge i {
-        margin-right: 8px;
-        color: #4CAF50;
-    }
-
-    /* Form Content */
-    .teacher-profile-content {
-        padding: 30px;
-    }
-
-    .teacher-profile-form {
-        margin-top: 10px;
-    }
-
-    .form-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 25px;
-    }
-
-    .form-group {
-        margin-bottom: 15px;
-    }
-
-    .form-label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: 500;
-        color: var(--primary-dark);
-    }
-
-    .required-star {
-        color: #e53935;
-        margin-left: 4px;
-    }
-
-    .form-control {
+    .profile-avatar img {
         width: 100%;
-        padding: 12px 15px;
-        border: 1px solid #ddd;
-        border-radius: 6px;
-        font-size: 1rem;
-        transition: border-color 0.3s, box-shadow 0.3s;
-        background-color: var(--primary-light-transparent);
+        height: 100%;
+        object-fit: cover;
     }
 
-    .form-control:focus {
-        outline: none;
-        border-color: var(--primary-dark);
-        box-shadow: 0 0 0 3px rgba(62, 0, 12, 0.1);
+    .profile-details {
+        flex: 1;
     }
 
-    select.form-control {
-        appearance: none;
-        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-        background-repeat: no-repeat;
-        background-position: right 10px center;
-        background-size: 1em;
-    }
-
-    .form-help-text {
-        font-size: 0.85rem;
-        color: #666;
-        margin-top: 5px;
-    }
-
-    .error-message {
-        color: #e53935;
-        font-size: 0.85rem;
-        margin-top: 5px;
-    }
-
-    /* Form Actions */
-    .form-actions {
+    .profile-header {
+        font-size: 28px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 20px;
         display: flex;
-        justify-content: flex-end;
-        gap: 15px;
-        margin-top: 30px;
-        padding-top: 20px;
-        border-top: 1px solid #eee;
-    }
-
-    .save-button, .cancel-button {
-        padding: 12px 25px;
-        border-radius: 6px;
-        font-size: 1rem;
-        font-weight: 500;
-        display: inline-flex;
         align-items: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
+        gap: 10px;
     }
 
-    .save-button {
-        background-color: var(--primary-dark);
-        color: white;
-        border: none;
+    .profile-details p {
+        font-size: 17px;
+        color: #444;
+        margin-bottom: 12px;
     }
 
-    .save-button:hover {
-        background-color: #2d0009;
-        transform: translateY(-2px);
+    .profile-details strong {
+        color: #2c3e50;
     }
 
-    .save-button i {
-        margin-right: 8px;
-    }
-
-    .cancel-button {
-        background-color: white;
-        color: var(--primary-dark);
-        border: 1px solid var(--primary-dark);
-        text-decoration: none;
-    }
-
-    .cancel-button:hover {
-        background-color: var(--primary-dark-transparent);
-        transform: translateY(-2px);
-    }
-
-    .cancel-button i {
-        margin-right: 8px;
-    }
-
-    /* Responsive Design */
     @media (max-width: 768px) {
-        .teacher-profile-header {
+        .profile-container {
             flex-direction: column;
-            align-items: flex-start;
-            gap: 15px;
+            align-items: center;
         }
 
-        .teacher-status-badge {
-            align-self: flex-start;
+        .profile-avatar {
+            margin-bottom: 20px;
         }
 
-        .form-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .form-actions {
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-    }
-
-    @media (max-width: 576px) {
-        .teacher-profile-container {
-            padding: 10px;
-        }
-
-        .teacher-profile-header {
-            padding: 20px;
-        }
-
-        .teacher-profile-title {
-            font-size: 1.5rem;
-        }
-
-        .teacher-profile-content {
-            padding: 20px;
-        }
-
-        .save-button, .cancel-button {
-            padding: 10px 20px;
-            width: 100%;
-            justify-content: center;
+        .profile-details {
+            text-align: center;
         }
     }
 </style>
 
-<div class="teacher-profile-container">
-    <div class="teacher-profile-card">
-        <div class="teacher-profile-header">
-            <div class="teacher-title-wrapper">
-                <i class="bi bi-person-badge teacher-icon"></i>
-                <h1 class="teacher-profile-title">Профил на преподавател</h1>
-            </div>
-            <div class="teacher-status-badge">
-                <i class="bi bi-check-circle-fill"></i> Активен
-            </div>
-        </div>
+<div class="profile-container">
+    <div class="profile-avatar">
+        {% if teacher.profile_picture %}
+            <img src="{{ teacher.profile_picture.url }}" alt="Profile Picture">
+        {% else %}
+            <i class="fas fa-user-tie fa-5x" style="color: #7f8c8d;"></i>
+        {% endif %}
+    </div>
 
-        <div class="teacher-profile-content">
-            <form method="post" class="teacher-profile-form">
-                {% csrf_token %}
-                <div class="form-grid">
-                    {% for field in form %}
-                        <div class="form-group">
-                            <label for="{{ field.id_for_label }}" class="form-label">
-                                {{ field.label }}
-                                {% if field.field.required %}<span class="required-star">*</span>{% endif %}
-                            </label>
-                            {{ field }}
-                            {% if field.help_text %}
-                                <div class="form-help-text">{{ field.help_text }}</div>
-                            {% endif %}
-                            {% if field.errors %}
-                                <div class="error-message">{{ field.errors|striptags }}</div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="save-button">
-                        <i class="bi bi-save"></i> Запази промените
-                    </button>
-                    <a href="#" class="cancel-button">
-                        <i class="bi bi-x-circle"></i> Отказ
-                    </a>
-                </div>
-            </form>
+    <div class="profile-details">
+        <div class="profile-header">
+            👨‍🏫 Профил на преподавателя
         </div>
+        <p><strong>Име:</strong> {{ teacher.user.get_full_name }}</p>
+        <p><strong>Имейл:</strong> {{ teacher.user.email }}</p>
+        <p><strong>Възраст:</strong> {{ teacher.age }}</p>
+        <p><strong>Образование:</strong> {{ teacher.education }}</p>
+        {% if teacher.experience_years %}
+            <p><strong>Опит:</strong> {{ teacher.experience_years }} г.</p>
+        {% endif %}
+        {% if teacher.department %}
+            <p><strong>Катедра:</strong> {{ teacher.department }}</p>
+        {% endif %}
     </div>
 </div>
+
 {% endblock %}

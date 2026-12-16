@@ -1,0 +1,31 @@
+
+[run]
+source =
+    users
+    courses
+    assignments
+    quizz
+    messaging
+    dashboards
+
+branch = True
+
+omit =
+    */migrations/*
+    */tests.py
+    */tests/*
+    */__init__.py
+    */apps.py
+
+[report]
+show_missing = True
+skip_covered = True
+precision = 2
+
+exclude_lines =
+    pragma: no cover
+    def __str__
+    def __repr__
+
+[html]
+directory = htmlcov

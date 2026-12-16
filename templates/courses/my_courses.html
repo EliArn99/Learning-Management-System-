@@ -1,1 +1,24 @@
-<h1>my_course</h1>
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Моите курсове</h2>
+
+{% if courses %}
+  <ul class="list-group">
+    {% for course in courses %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+          <strong>{{ course.name }}</strong>
+          <br><small class="text-muted">{{ course.university_name }}</small>
+        </span>
+        <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-sm btn-primary">
+          Към курса
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="alert alert-info">
+    Все още не сте записани в курсове{% if user.is_teacher %} или не водите курсове.{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

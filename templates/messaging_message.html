@@ -1,0 +1,14 @@
+{# В Messaging_message.html #}
+<select name="receiver" id="id_receiver" class="form-control">
+    {% for user in users %}
+        <option value="{{ user.id }}">{{ user.username }}
+            {% if user.is_teacher %}
+                (Преподавател)
+            {% elif user.is_student %}
+                (Студент)
+            {% endif %}
+        </option>
+    {% empty %}
+        <option value="">Няма налични получатели.</option>
+    {% endfor %}
+</select>

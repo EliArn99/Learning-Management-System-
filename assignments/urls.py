@@ -10,6 +10,7 @@ urlpatterns = [
     path('<int:pk>/', views.assignment_detail_view, name='assignment_detail'),
     path('submission/<int:submission_id>/edit/', views.edit_submission_view, name='edit_submission'),
 
+    # Нови за учителите
     path('teacher/submissions/', views.teacher_submissions_view, name='teacher_submissions'),
     path('teacher/grade/<int:submission_id>/', views.grade_submission_view, name='grade_submission'),
     path('create/', views.create_assignment_view, name='create_assignment'),

@@ -1,0 +1,54 @@
+
+# Git
+.git
+.github
+
+# IDE
+.idea
+.vscode
+
+# Virtual environments
+.venv
+venv
+env
+ENV
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/*.egg-info
+
+# Django
+media
+staticfiles
+db.sqlite3
+**/*.log
+
+# Testing
+.coverage
+.coverage.*
+coverage.xml
+htmlcov
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Backups
+**/*.sql
+**/*.dump
+**/*.backup
+
+# Temporary files
+**/*.tmp
+**/*.bak

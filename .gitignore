@@ -1,14 +1,48 @@
-.env
-.env.dev
-.env.prod
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Django
+db.sqlite3
+db.sqlite3-journal
 media/
 staticfiles/
+*.log
 
-__pycache__/
-*.pyc
+# Testing and code quality
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-db.sqlite3
-
+# IDE
 .idea/
 .vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Backups
+*.sql
+*.dump
+*.bak
+
+
+# Coverage reports
+coverage.xml
